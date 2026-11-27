@@ -41,7 +41,7 @@ final class ExceptionContextProcessor implements ProcessorInterface
     }
 
     /**
-     * @return Throwable[]
+     * @return array<int, Throwable> keyed by spl_object_id()
      */
     private function prepareException(Throwable $exception): array
     {
@@ -49,10 +49,10 @@ final class ExceptionContextProcessor implements ProcessorInterface
 
         do {
             // prevents infinite recursion with chained objects
-            if (isset($exceptions[spl_object_hash($exception)])) {
+            if (isset($exceptions[spl_object_id($exception)])) {
                 return $exceptions;
             }
-            $exceptions[spl_object_hash($exception)] = $exception;
+            $exceptions[spl_object_id($exception)] = $exception;
             $exception = $exception->getPrevious();
         } while ($exception instanceof Throwable);
 

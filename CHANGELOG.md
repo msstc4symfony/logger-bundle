@@ -4,6 +4,13 @@ All notable changes to this bundle are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow
 [Semantic Versioning](https://semver.org/); dates are UTC.
 
+## [2.1.1] - 2026-11-27
+
+### Fixed
+
+- PHP 8.6: `ExceptionContextProcessor` walks the exception chain by `spl_object_id()`; `spl_object_hash()` is deprecated
+  there.
+
 ## [2.1.0] - 2026-10-22
 
 ### Added
@@ -74,6 +81,7 @@ First release of `msstc4symfony/logger-bundle` (namespace `Msstc4Symfony\LoggerB
 - PHP >= 8.4, Symfony ^7.4|^8.0, Monolog ^3.5, `symfony/monolog-bundle` ^3.11|^4.0.
 - `sentry/sentry` 4.x only for the optional Sentry integration.
 
+[2.1.1]: https://github.com/msstc4symfony/logger-bundle/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/msstc4symfony/logger-bundle/releases/tag/v2.1.0
 [2.0.0]: https://github.com/msstc4symfony/logger-bundle/releases/tag/v2.0.0
 [2.0.0-rc.1]: https://github.com/msstc4symfony/logger-bundle/releases/tag/v2.0.0-rc.1

@@ -126,3 +126,8 @@ exception handler поверх PHPUnit'ового, и `failOnRisky` валит `
   `symfony/polyfill-php84` в `require`. Symfony 8 ставится только на PHP 8.4+.
   `composer-ci.lock` собран на PHP 8.4 (Symfony 8): на 8.2/8.3 локально — `COMPOSER=composer-ci.json composer update`
   (или `--prefer-lowest`, как ячейка CI), не `install`.
+
+## PHP 8.6 (2026-11-27 UTC)
+
+- PHP 8.6 deprecates `spl_object_hash()` (use `spl_object_id()`) and class constants named `NAMESPACE` (any case); the
+  matrix of bundle-standard 4.3.0 runs 8.6, where a deprecation fails PHPUnit.
