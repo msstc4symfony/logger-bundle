@@ -99,3 +99,13 @@ Rector тоже обрабатывает `src/Framework/Sentry/` (общий `re
 (`sentry.options.integrations`), а не адаптер, который вызывает бандл, поэтому `Framework`. Публичный API — README «Public API»; `@internal`: `JsonFormatter`,
 `ExceptionFilterDecorator`, processor'ы, `AddExceptionFilterPass`. Примеры конфигов в `doc/*.yaml` ссылаются на
 FQCN — при переносе классов править и их.
+
+## Поля верхнего уровня из extra (2.1.0, 2026-10-22 UTC)
+
+`json_top_level_extra` (список непустых строк, по умолчанию пуст) → параметр `msstc4symfony_logger.json_top_level_extra`
+→ аргумент `JsonFormatter::$topLevelExtra`: перечисленные ключи `extra` переносятся в конец записи (после сбора
+`metrics`), отсутствующие пропускаются, `null` и массивы переносятся как есть, опустевший `extra` пишется `{}`. Конфиг
+приводит список к list (`array_values`, YAML-карта иначе дала бы ключи) и отвергает пустые и пробельные ключи. Имена полей записи запрещены конфигом —
+список в `DependencyInjection\JsonRecordFields::ALL` (deptrac: BundleRoot → Framework нельзя), тест
+`testTheReservedFieldsAreTheFieldsOfARecord` сверяет его с реальной записью. Цель — `trace_id`/`span_id` tracing-bundle
+на верхнем уровне (Loki: `| json | trace_id=…` вместо `extra_trace_id`).
