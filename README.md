@@ -24,10 +24,7 @@ formatters, exception filtering, and Sentry integration.
 
 ## Installation
 
-The package is not on Packagist yet, so register its GitHub repository first:
-
 ```bash
-composer config repositories.msstc4symfony-logger vcs https://github.com/msstc4symfony/logger-bundle
 composer require msstc4symfony/logger-bundle
 ```
 
